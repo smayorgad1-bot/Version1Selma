@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación de Obras y Control de Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🏗️ Planificación de Obras y Control de Inventario</h1>
+            <button class="btn-back" id="btn-back" style="display: none;">← Volver al Inicio</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Página Principal con Módulos -->
+        <section id="home" class="home-page active">
+            <div class="modules-grid">
+                <div class="module-card module-inventario" data-module="inventario">
+                    <div class="module-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <path d="M3 9h18M9 3v18"/>
+                        </svg>
+                    </div>
+                    <h2>Control de Inventario</h2>
+                    <p>Gestiona y controla el inventario de materiales, herramientas y equipos de la obra</p>
+                    <div class="module-stats">
+                        <span class="stats-label">Items en stock</span>
+                        <span class="stats-value" id="stats-inventario">0</span>
+                    </div>
+                </div>
+                
+                <div class="module-card module-maquinaria" data-module="maquinaria">
+                    <div class="module-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="12" width="20" height="8" rx="2"/>
+                            <path d="M6 12V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/>
+                            <circle cx="7" cy="18" r="2"/>
+                            <circle cx="17" cy="18" r="2"/>
+                            <path d="M12 8V4"/>
+                        </svg>
+                    </div>
+                    <h2>Control de Maquinaria</h2>
+                    <p>Administra el estado, mantenimiento y asignación de maquinaria pesada</p>
+                    <div class="module-stats">
+                        <span class="stats-label">Equipos activos</span>
+                        <span class="stats-value" id="stats-maquinaria">0</span>
+                    </div>
+                </div>
+                
+                <div class="module-card module-planificacion" data-module="planificacion">
+                    <div class="module-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+                        </svg>
+                    </div>
+                    <h2>Planificación de la Obra</h2>
+                    <p>Planifica y supervisa las actividades y el progreso de la obra</p>
+                    <div class="module-stats">
+                        <span class="stats-label">Actividades</span>
+                        <span class="stats-value" id="stats-planificacion">0</span>
+                    </div>
+                </div>
+                
+                <div class="module-card module-personal" data-module="personal">
+                    <div class="module-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h2>Control de Personal</h2>
+                    <p>Registra y controla los ingresos y salidas del personal de la obra</p>
+                    <div class="module-stats">
+                        <span class="stats-label">Personal activo</span>
+                        <span class="stats-value" id="stats-personal">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Módulo 1: Control de Inventario -->
+        <section id="inventario" class="module">
+            <h2>📦 Control de Inventario</h2>
+            <div class="module-content">
+                <form id="form-inventario" class="form-module">
+                    <div class="form-group">
+                        <label for="item-nombre">Nombre del Item:</label>
+                        <input type="text" id="item-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-cantidad">Cantidad:</label>
+                        <input type="number" id="item-cantidad" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-unidad">Unidad de Medida:</label>
+                        <select id="item-unidad" required>
+                            <option value="">Seleccione...</option>
+                            <option value="kg">Kilogramos (kg)</option>
+                            <option value="m">Metros (m)</option>
+                            <option value="m2">Metros cuadrados (m²)</option>
+                            <option value="m3">Metros cúbicos (m³)</option>
+                            <option value="unidad">Unidad</option>
+                            <option value="l">Litros (l)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-categoria">Categoría:</label>
+                        <select id="item-categoria" required>
+                            <option value="">Seleccione...</option>
+                            <option value="materiales">Materiales</option>
+                            <option value="herramientas">Herramientas</option>
+                            <option value="equipos">Equipos</option>
+                            <option value="suministros">Suministros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-proveedor">Proveedor:</label>
+                        <input type="text" id="item-proveedor">
+                    </div>
+                    <div class="form-group">
+                        <label for="item-fecha">Fecha de Ingreso:</label>
+                        <input type="date" id="item-fecha" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Agregar al Inventario</button>
+                </form>
+                <div class="table-container">
+                    <h3>Inventario Actual</h3>
+                    <table id="tabla-inventario">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Cantidad</th>
+                                <th>Unidad</th>
+                                <th>Categoría</th>
+                                <th>Proveedor</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-inventario">
+                            <!-- Los items se agregarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 2: Control de Maquinaria -->
+        <section id="maquinaria" class="module">
+            <h2>🚜 Control de Maquinaria</h2>
+            <div class="module-content">
+                <form id="form-maquinaria" class="form-module">
+                    <div class="form-group">
+                        <label for="maq-nombre">Nombre de la Maquinaria:</label>
+                        <input type="text" id="maq-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="maq-tipo">Tipo:</label>
+                        <select id="maq-tipo" required>
+                            <option value="">Seleccione...</option>
+                            <option value="excavadora">Excavadora</option>
+                            <option value="retroexcavadora">Retroexcavadora</option>
+                            <option value="bulldozer">Bulldozer</option>
+                            <option value="grúa">Grúa</option>
+                            <option value="compactadora">Compactadora</option>
+                            <option value="camion">Camión</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="maq-placa">Placa/Serie:</label>
+                        <input type="text" id="maq-placa" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="maq-estado">Estado:</label>
+                        <select id="maq-estado" required>
+                            <option value="">Seleccione...</option>
+                            <option value="disponible">Disponible</option>
+                            <option value="en-uso">En Uso</option>
+                            <option value="mantenimiento">En Mantenimiento</option>
+                            <option value="reparacion">En Reparación</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="maq-operador">Operador Asignado:</label>
+                        <input type="text" id="maq-operador">
+                    </div>
+                    <div class="form-group">
+                        <label for="maq-fecha-mant">Último Mantenimiento:</label>
+                        <input type="date" id="maq-fecha-mant">
+                    </div>
+                    <button type="submit" class="btn-primary">Registrar Maquinaria</button>
+                </form>
+                <div class="table-container">
+                    <h3>Maquinaria Registrada</h3>
+                    <table id="tabla-maquinaria">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Tipo</th>
+                                <th>Placa/Serie</th>
+                                <th>Estado</th>
+                                <th>Operador</th>
+                                <th>Último Mant.</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-maquinaria">
+                            <!-- Los items se agregarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 3: Planificación de la Obra -->
+        <section id="planificacion" class="module">
+            <h2>📅 Planificación de la Obra</h2>
+            <div class="module-content">
+                <form id="form-planificacion" class="form-module">
+                    <div class="form-group">
+                        <label for="plan-actividad">Actividad:</label>
+                        <input type="text" id="plan-actividad" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-descripcion">Descripción:</label>
+                        <textarea id="plan-descripcion" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-fecha-inicio">Fecha de Inicio:</label>
+                        <input type="date" id="plan-fecha-inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-fecha-fin">Fecha de Fin:</label>
+                        <input type="date" id="plan-fecha-fin" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-responsable">Responsable:</label>
+                        <input type="text" id="plan-responsable" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-estado">Estado:</label>
+                        <select id="plan-estado" required>
+                            <option value="">Seleccione...</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="en-proceso">En Proceso</option>
+                            <option value="completada">Completada</option>
+                            <option value="atrasada">Atrasada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-progreso">Progreso (%):</label>
+                        <input type="number" id="plan-progreso" min="0" max="100" value="0">
+                    </div>
+                    <button type="submit" class="btn-primary">Agregar Actividad</button>
+                </form>
+                <div class="table-container">
+                    <h3>Actividades Planificadas</h3>
+                    <table id="tabla-planificacion">
+                        <thead>
+                            <tr>
+                                <th>Actividad</th>
+                                <th>Descripción</th>
+                                <th>Inicio</th>
+                                <th>Fin</th>
+                                <th>Responsable</th>
+                                <th>Estado</th>
+                                <th>Progreso</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-planificacion">
+                            <!-- Los items se agregarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 4: Control de Ingresos y Salidas del Personal -->
+        <section id="personal" class="module">
+            <h2>👷 Control de Ingresos y Salidas del Personal</h2>
+            <div class="module-content">
+                <form id="form-personal" class="form-module">
+                    <div class="form-group">
+                        <label for="pers-nombre">Nombre del Personal:</label>
+                        <input type="text" id="pers-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pers-cargo">Cargo:</label>
+                        <select id="pers-cargo" required>
+                            <option value="">Seleccione...</option>
+                            <option value="ingeniero">Ingeniero</option>
+                            <option value="arquitecto">Arquitecto</option>
+                            <option value="obrero">Obrero</option>
+                            <option value="operador">Operador</option>
+                            <option value="supervisor">Supervisor</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pers-documento">Número de Documento:</label>
+                        <input type="text" id="pers-documento" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pers-tipo-registro">Tipo de Registro:</label>
+                        <select id="pers-tipo-registro" required>
+                            <option value="">Seleccione...</option>
+                            <option value="ingreso">Ingreso</option>
+                            <option value="salida">Salida</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pers-fecha">Fecha:</label>
+                        <input type="date" id="pers-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pers-hora">Hora:</label>
+                        <input type="time" id="pers-hora" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Registrar</button>
+                </form>
+                <div class="table-container">
+                    <h3>Registros de Personal</h3>
+                    <table id="tabla-personal">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Cargo</th>
+                                <th>Documento</th>
+                                <th>Tipo</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-personal">
+                            <!-- Los items se agregarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Planificación de Obras y Control de Inventario</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
